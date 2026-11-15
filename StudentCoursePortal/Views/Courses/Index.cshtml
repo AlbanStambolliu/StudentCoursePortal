@@ -1,0 +1,47 @@
+@model List<Course>
+@{
+    ViewData["Title"] = "Courses";
+}
+
+<h1>Courses</h1>
+<p>Mock data for Chapter 2. No database is used.</p>
+<p>
+    Courses: <strong>@Model.Count</strong> |
+    Total credits: <strong>@ViewData["TotalCredits"]</strong>
+</p>
+
+<div class="table-responsive">
+    <table class="table table-striped">
+        <caption>All courses</caption>
+        <thead>
+            <tr>
+                <th scope="col">Code</th>
+                <th scope="col">Title</th>
+                <th scope="col">Credits</th>
+                <th scope="col">Description</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (Course course in Model)
+            {
+                <tr>
+                    <td>@course.Code</td>
+                    <td>@course.Title</td>
+                    <td>@course.Credits</td>
+                    <td>@course.Description</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+<h2>Courses with 6 or more credits</h2>
+<ul>
+    @foreach (Course course in Model)
+    {
+        if (course.Credits >= 6)
+        {
+            <li>@course.Describe()</li>
+        }
+    }
+</ul>

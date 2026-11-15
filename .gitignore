@@ -1,0 +1,7 @@
+# Build output (created by every build; never commit)
+bin/
+obj/
+
+# Visual Studio local settings
+.vs/
+*.user
