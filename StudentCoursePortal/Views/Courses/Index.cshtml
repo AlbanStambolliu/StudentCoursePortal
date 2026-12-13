@@ -4,7 +4,7 @@
 }
 
 <h1>Courses</h1>
-<p>Mock data for Chapter 2. No database is used.</p>
+<p>Mock data for Chapter 3. No database is used.</p>
 <p>
     Courses: <strong>@Model.Count</strong> |
     Total credits: <strong>@ViewData["TotalCredits"]</strong>
@@ -18,7 +18,6 @@
                 <th scope="col">Code</th>
                 <th scope="col">Title</th>
                 <th scope="col">Credits</th>
-                <th scope="col">Description</th>
             </tr>
         </thead>
         <tbody>
@@ -26,22 +25,12 @@
             {
                 <tr>
                     <td>@course.Code</td>
-                    <td>@course.Title</td>
+                    <td>
+                        <a asp-action="Details" asp-route-id="@course.Id">@course.Title</a>
+                    </td>
                     <td>@course.Credits</td>
-                    <td>@course.Description</td>
                 </tr>
             }
         </tbody>
     </table>
 </div>
-
-<h2>Courses with 6 or more credits</h2>
-<ul>
-    @foreach (Course course in Model)
-    {
-        if (course.Credits >= 6)
-        {
-            <li>@course.Describe()</li>
-        }
-    }
-</ul>

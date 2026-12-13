@@ -12,6 +12,28 @@ public class CoursesController : Controller
         return View(courses);
     }
 
+    public IActionResult Details(int id)
+    {
+        Course? course = FindCourse(id);
+        if (course == null)
+        {
+            return NotFound();
+        }
+        return View(course);
+    }
+
+    private Course? FindCourse(int id)
+    {
+        foreach (Course course in GetCourses())
+        {
+            if (course.Id == id)
+            {
+                return course;
+            }
+        }
+        return null;
+    }
+
     private List<Course> GetCourses()
     {
         List<Course> courses = new List<Course>();

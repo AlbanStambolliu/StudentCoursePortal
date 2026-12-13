@@ -1,0 +1,22 @@
+@model Course
+@{
+    ViewData["Title"] = Model.Code;
+}
+
+<h1>@Model.Title</h1>
+<div class="course-details">
+    <p><strong>Code:</strong> @Model.Code</p>
+    <p><strong>Credits:</strong> @Model.Credits</p>
+    <h2>Description</h2>
+    @if (string.IsNullOrWhiteSpace(Model.Description))
+    {
+        <p>No description available.</p>
+    }
+    else
+    {
+        <p>@Model.Description</p>
+    }
+</div>
+<p>
+    <a asp-action="Index">Back to all courses</a>
+</p>
