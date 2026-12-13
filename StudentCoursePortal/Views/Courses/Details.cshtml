@@ -7,6 +7,14 @@
 <div class="course-details">
     <p><strong>Code:</strong> @Model.Code</p>
     <p><strong>Credits:</strong> @Model.Credits</p>
+<button id="creditsButton" type="button" class="btn btn-primary"
+        aria-controls="creditsPanel" aria-expanded="false">
+    Shfaq shpjegimin
+</button>
+<div id="creditsPanel" class="credits-panel" hidden>
+    <p>Lënda @Model.Code ka @Model.Credits kredite.</p>
+    <p>Kreditet pasqyrojnë ngarkesën e punës për lëndën.</p>
+</div>
     <h2>Description</h2>
     @if (string.IsNullOrWhiteSpace(Model.Description))
     {
@@ -20,3 +28,7 @@
 <p>
     <a asp-action="Index">Back to all courses</a>
 </p>
+
+@section Scripts {
+    <script src="~/js/course-details.js" asp-append-version="true"></script>
+}

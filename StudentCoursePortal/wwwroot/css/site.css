@@ -32,3 +32,14 @@ body {
 .course-details {
   border-left: 4px solid #258cfb;
 }
+
+.credits-panel {
+    margin-top: 12px;
+    padding: 16px;
+    border-left: 4px solid #444;
+    background-color: #f5f5f5;
+}
+#creditsButton:focus-visible {
+    outline: 3px solid #222;
+    outline-offset: 3px;
+}

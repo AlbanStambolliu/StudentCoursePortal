@@ -4,7 +4,20 @@
 }
 
 <h1>Courses</h1>
-<p>Mock data for Chapter 3. No database is used.</p>
+<form asp-controller="Courses" asp-action="Details" method="get">
+    <label for="course">Zgjidh lëndën</label>
+    <select id="course" name="id" class="form-select" required>
+        <option value="">Zgjidh nga katalogu</option>
+        @foreach (var item in Model)
+        {
+            <option value="@item.Id" data-credits="@item.Credits">
+                @item.Code - @item.Title
+            </option>
+        }
+    </select>
+    <button class="btn btn-primary my-2">Hap lëndën</button>
+    <output id="preview" for="course" aria-live="polite"></output>
+</form>
 <p>
     Courses: <strong>@Model.Count</strong> |
     Total credits: <strong>@ViewData["TotalCredits"]</strong>
@@ -34,3 +47,17 @@
         </tbody>
     </table>
 </div>
+
+@section Scripts {
+    <script>
+        const list = document.getElementById("course");
+        const preview = document.getElementById("preview");
+        function showCredits() {
+            const option = list.selectedOptions[0];
+            preview.value = list.value
+                ? "Kredite: " + option.dataset.credits : "";
+        }
+        list.addEventListener("change", showCredits);
+        showCredits();
+    </script>
+}
