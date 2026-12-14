@@ -1,0 +1,15 @@
+@model string
+@{
+    ViewData["Title"] = "Ndihmë";
+}
+<h1>Ndihmë</h1>
+@if (Model == "")
+{
+    <partial name="_Alert"
+             model='("info", "Ndihma nuk gjendet tani.")' />
+}
+else
+{
+    <div class="card card-body"
+         style="white-space: pre-line">@Model</div>
+}

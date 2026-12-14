@@ -12,11 +12,18 @@ public class CoursesController : Controller
         return View(courses);
     }
 
-    public IActionResult Details(int id)
+    public IActionResult Details(int id,
+        [FromServices] ILogger<CoursesController> logger)
     {
+        if (id <= 0)
+        {
+            logger.LogWarning("ID e pavlefshme: {CourseId}", id);
+            return BadRequest();
+        }
         Course? course = FindCourse(id);
         if (course == null)
         {
+            logger.LogInformation("Lënda {CourseId} mungon", id);
             return NotFound();
         }
         return View(course);

@@ -1,0 +1,14 @@
+@model int
+@{
+    ViewData["Title"] = $"Gabim {Model}";
+    var message = Model switch
+    {
+        400 => "Numri i lëndës nuk është i vlefshëm.",
+        404 => "Nuk u gjet faqja ose lënda e kërkuar.",
+        _ => "Kërkesa nuk mund të përfundohej."
+    };
+}
+<h1>Gabim @Model</h1>
+<partial name="_Alert" model='("warning", message)' />
+<a class="btn btn-primary" asp-controller="Courses"
+   asp-action="Index">Kthehu te lëndët</a>

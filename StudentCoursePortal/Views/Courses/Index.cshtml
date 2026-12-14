@@ -34,8 +34,9 @@
 <p class="text-muted" aria-live="polite">
     Rezultate: <strong id="count">@Model.Count</strong>
 </p>
-<div id="empty" class="alert alert-info" role="status" hidden>
-    Nuk u gjet asnjë lëndë. Provo një kod ose titull tjetër.
+<div id="empty" hidden>
+    <partial name="_Alert"
+             model='("info", "Nuk u gjet asnjë lëndë.")' />
 </div>
 <div id="catalog" class="table-responsive">
     <table class="table table-striped">
