@@ -4,7 +4,8 @@
 }
 
 <h1>Courses</h1>
-<form asp-controller="Courses" asp-action="Details" method="get">
+<form asp-controller="Courses" asp-action="Details" method="get"
+      class="mb-4">
     <label for="course">Zgjidh lëndën</label>
     <select id="course" name="id" class="form-select" required>
         <option value="">Zgjidh nga katalogu</option>
@@ -15,7 +16,7 @@
             </option>
         }
     </select>
-    <button class="btn btn-primary my-2">Hap lëndën</button>
+    <button class="btn btn-primary my-2 me-3">Hap lëndën</button>
     <output id="preview" for="course" aria-live="polite"></output>
 </form>
 <p>
@@ -23,7 +24,20 @@
     Total credits: <strong>@ViewData["TotalCredits"]</strong>
 </p>
 
-<div class="table-responsive">
+<label for="search" class="form-label">Kërko me kod ose titull</label>
+<div class="input-group mb-2">
+    <input id="search" type="search" class="form-control"
+           placeholder="p.sh. DB201 ose Web" autocomplete="off">
+    <button id="clear" type="button"
+            class="btn btn-outline-secondary">Pastro</button>
+</div>
+<p class="text-muted" aria-live="polite">
+    Rezultate: <strong id="count">@Model.Count</strong>
+</p>
+<div id="empty" class="alert alert-info" role="status" hidden>
+    Nuk u gjet asnjë lëndë. Provo një kod ose titull tjetër.
+</div>
+<div id="catalog" class="table-responsive">
     <table class="table table-striped">
         <caption>All courses</caption>
         <thead>
@@ -60,4 +74,5 @@
         list.addEventListener("change", showCredits);
         showCredits();
     </script>
+    <script src="~/js/course-search.js" asp-append-version="true"></script>
 }
